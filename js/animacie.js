@@ -984,14 +984,19 @@ function showRestart(c, replay) {
                 ctx.strokeRect(xArg, yArg, x, y);
             }
 
-            function chata(xArg = 0, yArg = 0) {
-                ctx.lineWidth = "7";
+            // house with walls w x h at (x, y): no top wall, roof overhangs the walls
+            function fortification(x, y, w, h, lineWidth) {
+                const overhang = w / 8;
+                ctx.lineWidth = lineWidth;
                 ctx.strokeStyle = "brown";
-                ctx.strokeRect(xArg * dimension -70, yArg * dimension -50, dimension - 20, dimension - 40);
                 ctx.beginPath();
-                ctx.moveTo(xArg * dimension -70, yArg * dimension - 50);
-                ctx.lineTo(xArg * dimension - 40, yArg * dimension -70);
-                ctx.lineTo(xArg * dimension - 10, yArg * dimension - 50);
+                ctx.moveTo(x, y + lineWidth / 2); // walls end a bit lower so they stay under the roof
+                ctx.lineTo(x, y + h);
+                ctx.lineTo(x + w, y + h);
+                ctx.lineTo(x + w, y + lineWidth / 2);
+                ctx.moveTo(x - overhang, y + overhang * h / w);
+                ctx.lineTo(x + w / 2, y - h / 2);
+                ctx.lineTo(x + w + overhang, y + overhang * h / w);
                 ctx.stroke();
             }
 
@@ -1078,16 +1083,9 @@ function showRestart(c, replay) {
             ctx.fillStyle = "white";
             ctx.fillText(" - sweet woods", xl += 2 * b + 8, yl += 11);
 
-            // chata v legende
-            ctx.lineWidth = "2";
-            ctx.strokeStyle = "brown";
-            ctx.strokeRect(xl -= 3 * b - b / 2, yl += 20, b, b);
-            ctx.beginPath();
-            ctx.moveTo(xl, yl);
-            ctx.lineTo(xl +=  b / 2, yl -= b / 2);
-            ctx.lineTo(xl += b / 2, yl += b / 2);
-            ctx.stroke();
-            ctx.fillText(" - fortification", xl += 3, yl += 10);
+            // fortification v legende
+            fortification(xl -= 3 * b - b / 2, yl += 20, b, b, 2);
+            ctx.fillText(" - fortification", xl += b + 3, yl += 10);
 
             ctx.strokeStyle = "white";
             ctx.lineWidth = "3";
@@ -1420,7 +1418,7 @@ function showRestart(c, replay) {
 
             // 5. tah hraca 1 - 2. akcia - postavenie chaty
                 setTimeout(function() {
-                    chata(2, 3);
+                    fortification(2 * dimension - 70, 3 * dimension - 50, dimension - 20, dimension - 40, 7);
                     ctx.font = "50px Calibri";
                     ctx.fillStyle = "white";
                     ctx.fillText("1", x, y += dimension);
