@@ -1087,7 +1087,7 @@ function showRestart(c, replay) {
             ctx.lineTo(xl +=  b / 2, yl -= b / 2);
             ctx.lineTo(xl += b / 2, yl += b / 2);
             ctx.stroke();
-            ctx.fillText(" - cottage", xl += 3, yl += 10);
+            ctx.fillText(" - fortification", xl += 3, yl += 10);
 
             ctx.strokeStyle = "white";
             ctx.lineWidth = "3";
