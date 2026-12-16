@@ -601,18 +601,11 @@ function showRestart(c, replay) {
             yl = 45;
             let b = 14;
             
-            ctx.fillStyle = "#8BC766";
-            ctx.strokeStyle = "black";
-            ctx.fillRect(xl, yl, b, b);
-            stvorec(xl, yl, b, b)
+            // start so that the first entry lands on the top row (yl = 45)
+            xl += 7;
+            yl -= 15;
             ctx.fillStyle = "white";
             ctx.font = "14px Calibri";
-            ctx.fillText(" - tile", xl += 16, yl += 11);
-
-            ctx.fillStyle = "white";
-            ctx.fillText("1", xl -= 14, yl += 26);
-            ctx.fillStyle = "white";
-            ctx.fillText(" - conquered tiles", xl += 5, yl);
 
             ctx.strokeStyle = "red";
             stvorec(xl -= 8, yl += 15, b, b);
@@ -1046,18 +1039,11 @@ function showRestart(c, replay) {
             yl = 45;
             let b = 14;
             
-            ctx.fillStyle = "#8BC766";
-            ctx.strokeStyle = "black";
-            ctx.fillRect(xl, yl, b, b);
-            stvorec(xl, yl, b, b)
+            // start so that the first entry lands on the top row (yl = 45)
+            xl += 7;
+            yl -= 15;
             ctx.fillStyle = "white";
             ctx.font = "14px Calibri";
-            ctx.fillText(" - tile", xl += 16, yl += 11);
-
-            ctx.fillStyle = "white";
-            ctx.fillText("1", xl -= 14, yl += 26);
-            ctx.fillStyle = "white";
-            ctx.fillText(" - conquered tiles", xl += 5, yl);
 
             ctx.strokeStyle = "red";
             stvorec(xl -= 8, yl += 15, b, b);
@@ -1602,18 +1588,11 @@ function showRestart(c, replay) {
             yl = 45;
             let b = 14;
             
-            ctx.fillStyle = "#8BC766";
-            ctx.strokeStyle = "black";
-            ctx.fillRect(xl, yl, b, b);
-            stvorec(xl, yl, b, b)
+            // start so that the first entry lands on the top row (yl = 45)
+            xl += 7;
+            yl -= 15;
             ctx.fillStyle = "white";
             ctx.font = "14px Calibri";
-            ctx.fillText(" - tile", xl += 16, yl += 11);
-
-            ctx.fillStyle = "white";
-            ctx.fillText("1", xl -= 14, yl += 26);
-            ctx.fillStyle = "white";
-            ctx.fillText(" - conquered tiles", xl += 5, yl);
 
             ctx.fillStyle = "pink";
             ctx.fillRect(xl -= 5, yl += 17, b / 2, b / 2);
