@@ -46,27 +46,7 @@
 
  <div class="kecy">
 
-  <h4 id='Setup'>Setup</h4>
-  <ul>
-   <li>Print the map and get a pencil.</li>
-   <li>Place your spawns evenly and randomly (turn the page upside down).</li>
-   <li>If there are more players than corners, choose spawns equidistantly.</li>
-  </ul>
-
-  <canvas id='Setup1' style='height: 0px; width: 0px;'></canvas>
-  <canvas id='Setup2' style='height: 0px; width: 0px;'></canvas>
-
-  <h4 id='Expansion'>Expansion</h4>
-  <ul>
-   <li>Each turn a player receives 2 actions.</li>
-   <li>They then expand by taking tiles.</li>
-   <li>Expanding to 1 empty tile costs you 1 action.</li>
-   <li>You can expand at maximum 2 tiles away from your territory.</li>
-   <li>You don't move, you expand.</li>
-  </ul>
-
-  <canvas id='Expansion1' style='height: 0px; width: 0px;'></canvas>
-  <canvas id='Expansion2' style='height: 0px; width: 0px;'></canvas>
+  <div id="rulesHtml"></div>
 
   <div class="main-menu">
    <a href='html/rules.html'><input type='button' value='Rules'></a>
@@ -75,7 +55,17 @@
   </div>
   <script src='js/draw.js'></script>
   <script src='js/map.js'></script>
-  <script src='js/animacie.js'></script>
+  <script src='js/processor.js'></script>
+  <script type="module">
+    // first two sections of rules.txt (Setup, Expansion)
+    const rules = await fetch("rules.txt").then(r => r.text());
+    const firstTwo = rules.split("\n\n").slice(0, 4).join("\n\n") + "\n";
+    document.getElementById("rulesHtml").innerHTML = rulesToHtml(firstTwo);
+
+    const script = document.createElement("script");
+    script.src = "js/animacie.js";
+    document.body.appendChild(script);
+  </script>
   <script>
     const d = createDefaultDeck()
     generateMapIndexHtml()
