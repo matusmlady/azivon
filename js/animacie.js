@@ -1469,8 +1469,8 @@ function whenVisible(id, start, width, height) {
             setTimeout(Elements2, cas += 3000);
         }
         whenVisible("Elements2", Elements2, 620, 400);
-        function Features1() {
-            let c = document.getElementById("Features1"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
+        function Soldiers1() {
+            let c = document.getElementById("Soldiers1"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
             let ctx = c.getContext("2d"); //Secondly, you need a drawing object for the canvas. The getContext() is a built-in HTML object, with properties and methods for drawing.
             c.height = 400;
             c.width = 620;
@@ -2019,6 +2019,6 @@ function whenVisible(id, start, width, height) {
                 }
             }
 
-            setTimeout(Features1, cas += 3000);
+            setTimeout(Soldiers1, cas += 3000);
         }
-        whenVisible("Features1", Features1, 620, 400);
+        whenVisible("Soldiers1", Soldiers1, 620, 400);
