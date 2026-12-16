@@ -1,4 +1,21 @@
-     let SpustenieExpansion = false;
+// Starts an animation once its canvas is 80 % on screen
+function whenVisible(id, start, width, height) {
+    const canvas = document.getElementById(id);
+    if (!canvas) return;
+    if (width) { // reserve space before the animation draws
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < 0.8) return;
+        observer.disconnect();
+        start();
+    }, { threshold: 0.8 });
+    observer.observe(canvas);
+}
+
   
      function Expansion1() {
          let c = document.getElementById("Expansion1"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
@@ -97,7 +114,6 @@
             }   
          
           function Expansion() {
-             SpustenieExpansion = true;
              c.onclick = "";
              let cas = 0;
              setup();
@@ -196,46 +212,13 @@
                 ctx.globalAlpha = 1.0;
                 arrow(4, 2);
                 c.onclick = function(){Expansion()};
-                SpustenieExpansion = false;
              }, cas += 2000);
              
          }       
-         let CounterAnimacie = 1;
          setup();
-  
-         // Intersection Observer API 9(https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
-          // Set things up
-          window.addEventListener("load", (event) => { // We call Window.addEventListener() to start listening for the load event; once the page has finished loading, we get a reference to the element with the ID "box" using querySelector(), then call the createObserver().
-              target = document.querySelector("#Expansion1");
-              createObserver();
-          }, false);
-  
-           function createObserver() {
-              let observer;
-  
-              let options = {
-                  root: null, // The element that is used as the viewport for checking visibility of the target. Must be the ancestor of the target. Defaults to the browser viewport if not specified or if null.
-                  rootMargin: '0px', // Margin around the root. Can have values similar to the CSS margin property, e.g. "10px 20px 30px 40px" (top, right, bottom, left). The values can be percentages. This set of values serves to grow or shrink each side of the root element's bounding box before computing intersections. Defaults to all zeros.
-                  threshold: [0, 0.8] // Either a single number or an array of numbers which indicate at what percentage of the target's visibility the observer's callback should be executed. The default is 0 (meaning as soon as even one pixel is visible, the callback will be run). A value of 1.0 means that the threshold isn't considered passed until every pixel is visible.
-              }
-  
-              observer = new IntersectionObserver(handleIntersect, options);
-              observer.observe(target);
-          }
-  
-          function handleIntersect(entries, observer) {
-            entries.forEach((entry) => {
-                
-                if (entry.intersectionRatio > 0.8 && !SpustenieExpansion && CounterAnimacie == 1) {
-                    Expansion();
-                    CounterAnimacie += 1
-                    SpustenieExpansion = true;
-                }
-            });
-        }
+         whenVisible("Expansion1", Expansion);
      }
-     Expansion1();
- let SpustenieConquering = false;
+     if (document.getElementById("Expansion1")) Expansion1();
 
  function Conquering1() {
      let c = document.getElementById("Conquering1"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
@@ -559,7 +542,6 @@
                 ctx.fillRect(0,0, 8 * dimension, 5 * dimension);
                 ctx.globalAlpha = 1.0;
                 arrow(4,2);
-                SpustenieConquering = false;
              }, cas += 2000);
 
              //pridanie kolečka - možnosť pre používateĺa znovu spustiť animáciu
@@ -569,41 +551,10 @@
          }
  
      setup();
-     let CounterAnimacie = 1;
-
-     // Intersection Observer API (https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
-        // Set things up
-        window.addEventListener("load", (event) => { // We call Window.addEventListener() to start listening for the load event; once the page has finished loading, we get a reference to the element with the ID "box" using querySelector(), then call the createObserver().
-            target = document.querySelector("#Conquering1");
-            createObserver();
-        }, false);
-
-         function createObserver() {
-            let observer;
-
-            let options = {
-                root: null, // The element that is used as the viewport for checking visibility of the target. Must be the ancestor of the target. Defaults to the browser viewport if not specified or if null.
-                rootMargin: '0px', // Margin around the root. Can have values similar to the CSS margin property, e.g. "10px 20px 30px 40px" (top, right, bottom, left). The values can be percentages. This set of values serves to grow or shrink each side of the root element's bounding box before computing intersections. Defaults to all zeros.
-                threshold: [0, 0.8] // Either a single number or an array of numbers which indicate at what percentage of the target's visibility the observer's callback should be executed. The default is 0 (meaning as soon as even one pixel is visible, the callback will be run). A value of 1.0 means that the threshold isn't considered passed until every pixel is visible.
-            }
-
-            observer = new IntersectionObserver(handleIntersect, options);
-            observer.observe(target);
-        }
-
-        function handleIntersect(entries, observer) {
-            entries.forEach((entry) => {
-                
-                if (entry.intersectionRatio > 0.8 && !SpustenieConquering && CounterAnimacie == 1) {
-                    Conquering();
-                    CounterAnimacie += 1;
-                    SpustenieConquering = true;
-                }
-            });
-        }
+     whenVisible("Conquering1", Conquering);
 
  }
- Conquering1();
+ if (document.getElementById("Conquering1")) Conquering1();
         function Elements1() {
             let c = document.getElementById("Elements1"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
             let ctx = c.getContext("2d"); //Secondly, you need a drawing object for the canvas. The getContext() is a built-in HTML object, with properties and methods for drawing.
@@ -1028,7 +979,7 @@
 
     setTimeout(Elements1, cas += 3000);
 }
-    Elements1();
+    whenVisible("Elements1", Elements1, 620, 400);
         function Elements2() {
             let c = document.getElementById("Elements2"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
             let ctx = c.getContext("2d"); //Secondly, you need a drawing object for the canvas. The getContext() is a built-in HTML object, with properties and methods for drawing.
@@ -1517,7 +1468,7 @@
            
             setTimeout(Elements2, cas += 3000);
         }
-        Elements2();
+        whenVisible("Elements2", Elements2, 620, 400);
         function Features1() {
             let c = document.getElementById("Features1"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
             let ctx = c.getContext("2d"); //Secondly, you need a drawing object for the canvas. The getContext() is a built-in HTML object, with properties and methods for drawing.
@@ -2070,4 +2021,4 @@
 
             setTimeout(Features1, cas += 3000);
         }
-        Features1();
+        whenVisible("Features1", Features1, 620, 400);
