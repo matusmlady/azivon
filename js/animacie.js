@@ -16,6 +16,18 @@ function whenVisible(id, start, width, height) {
     observer.observe(canvas);
 }
 
+// Draws "Turn: n" in the bottom right corner of the legend, over the previous value
+function drawTurn(c, turn) {
+    const ctx = c.getContext("2d");
+    const x = c.width - 80;
+    const y = c.height - 20;
+    ctx.fillStyle = "black";
+    ctx.fillRect(x - 2, y - 18, c.width - x + 2, 24);
+    ctx.fillStyle = "white";
+    ctx.font = "18px Calibri";
+    ctx.fillText("Turn: " + turn, x, y);
+}
+
 // Darkens a finished animation and draws a restart arrow; clicking replays it
 function showRestart(c, replay) {
     const ctx = c.getContext("2d");
@@ -107,6 +119,8 @@ function showRestart(c, replay) {
              ctx.strokeRect(xl, yl, b, b);
              ctx.fillText(" - conquerable tiles", xl += 9/40 *dimension, yl += 11/80 * dimension);
   
+             drawTurn(c, 1);
+
              // Nakreslenie pozadia
              ctx.fillStyle = "#8BC766";
              ctx.strokeStyle = "black";
@@ -245,8 +259,6 @@ function showRestart(c, replay) {
      let y = 11 * dimension / 16; // yova suradnica rpe hraca
      let xl = 5 * dimension + dimension; // xova suradnica pre legendu
      let yl = 1/4 * dimension; // yova suradnica pre legendu
-     let xt = xl + dimension; // xova suradnica pre tahy
-     let yt = yl + 9/2 * dimension; // yova suradnica pre tahy
      
 
      obrazok1 = new Image();      
@@ -269,10 +281,8 @@ function showRestart(c, replay) {
          ctx.fillStyle = "white";
          let xl = 5 * dimension + dimension; // xova suradnica pre legendu
          let yl = 1/4 * dimension; // yova suradnica pre legendu
-         let xt = xl + dimension; // xova suradnica pre tahy
-         let yt = yl + 9/2 * dimension; // yova suradnica pre tahy
          ctx.fillText("Legend", xl,yl);
-         ctx.fillText("Turn:", xt, yt);
+         drawTurn(c, 1);
          ctx.fillStyle = "#8BC766";
          ctx.strokeStyle = "black";
          xl = 5 * dimension + 7/40 * dimension;
@@ -341,8 +351,6 @@ function showRestart(c, replay) {
 
      function Conquering() {
          let cas = 0;
-         xt = xl + dimension;
-         yt = yl + 9/2 * dimension;
          setup();
 
          // 1. tah hraca 1 - 1. akcia
@@ -351,9 +359,6 @@ function showRestart(c, replay) {
             y = 11 * dimension / 16; // yova suradnica pre hraca
             ctx.fillStyle = "white";
             ctx.fillText("1", x += 2 * dimension, y += 2 * dimension);
-            ctx.fillStyle = "white";
-            ctx.font = FontNLTS + "px Calibri";
-            ctx.fillText("1", xt += 1/2 * dimension, yt);
          }, cas += 1000);
 
          // 1. tah hraca 1 - 2. akcia
@@ -379,11 +384,7 @@ function showRestart(c, replay) {
              setTimeout(function() {
                  ctx.fillStyle = "white";
                  ctx.fillText("1", x, y += dimension);
-                 ctx.fillStyle = "black";
-                 ctx.fillRect(xt, yt -= 1/4 * dimension, 1/4 * dimension, 1/4 * dimension);
-                 ctx.fillStyle = "white";
-                 ctx.font = FontNLTS + "px Calibri";
-                 ctx.fillText("2", xt, yt += 1/4 * dimension);
+                 drawTurn(c, 2);
              }, cas += 1000);
 
              // 2. tah hraca 1 - 2. akcia
@@ -504,11 +505,7 @@ function showRestart(c, replay) {
                  ctx.fillStyle = "white";
                  ctx.font = font + "px Calibri"; 
                  ctx.fillText("1", x += dimension, y += dimension);
-                 ctx.fillStyle = "black";
-                 ctx.fillRect(xt, yt -= 1/4 * dimension, 1/4 * dimension, 1/4 * dimension);
-                 ctx.fillStyle = "white";
-                 ctx.font = FontNLTS + "px Calibri";
-                 ctx.fillText("3", xt, yt += 1/4 * dimension);
+                 drawTurn(c, 3);
              }, cas += 1000);
 
              setTimeout(function() {
@@ -520,11 +517,7 @@ function showRestart(c, replay) {
                  ctx.strokeRect(dimension, dimension, dimension, dimension);
                  ctx.fillStyle = "white";
                  ctx.fillText("1", x, y);
-                 ctx.fillStyle = "black";
-                 ctx.fillRect(xt, yt -= 1/4 * dimension, 1/4 * dimension, 1/4 * dimension);
-                 ctx.fillStyle = "white";
-                 ctx.font = FontNLTS + "px Calibri";
-                 ctx.fillText("3", xt, yt += 1/4 * dimension);
+                 drawTurn(c, 3);
                  }, cas += 1000);
 
              setTimeout(() => showRestart(c, Conquering), cas += 2000);
@@ -587,15 +580,12 @@ function showRestart(c, replay) {
             // Legenda
             let xl = 5 * dimension + 80; // xova suradnica pre legendu
             let yl = 20; //yova suradnica pre legendu
-            let xt = xl + 70; // xova suradnica pre tahy
-            let yt = yl + 360; // yova suradnica pre tahy
 
             ctx.fillRect(5 * dimension, 0, 220, 5 * dimension);
             ctx.font = " bold 18px Calibri";
             ctx.fillStyle = "white";
             ctx.fillText("Legend", xl,yl);
-            ctx.font = "18px Calibri";
-            ctx.fillText("Turn:", xt, yt);
+            drawTurn(c, 1);
 
             xl = 5 * dimension + 13;
             yl = 45;
@@ -681,8 +671,6 @@ function showRestart(c, replay) {
     setTimeout(function() {
         ctx.fillStyle = "white";
         ctx.fillText("1", x, y += 2 * dimension);
-        ctx.font = "18px Calibri";
-        ctx.fillText("1", xt += 50, yt);
     }, cas += 1000);
 
     // 1. tah hraca 1 - 2. akcia
@@ -697,11 +685,7 @@ function showRestart(c, replay) {
         ctx.font = "50px Calibri";
         ctx.fillStyle = "white";
         ctx.fillText("1", x += dimension, y);
-        ctx.fillStyle = "black";
-        ctx.fillRect(xt, yt -= 20, 20, 20);
-        ctx.fillStyle = "white";
-        ctx.font = "18px Calibri";
-        ctx.fillText("2", xt, yt += 20);
+        drawTurn(c, 2);
     }, cas += 1000);
 
     setTimeout(function() {
@@ -724,11 +708,7 @@ function showRestart(c, replay) {
             ctx.stroke();
             u -= 20
             if (counter == 2) {
-                ctx.fillStyle = "black";
-                ctx.fillRect(xt, yt -= 20, 20, 20);
-                ctx.fillStyle = "white";
-                ctx.font = "18px Calibri";
-                ctx.fillText("3", xt, yt += 20);
+                drawTurn(c, 3);
             }
         }, cas += 1000);
     }
@@ -806,22 +786,14 @@ function showRestart(c, replay) {
     // 4. tah hraca 1 - 1. akcia
     setTimeout(function() {
         ctx.fillText("1", x -= dimension, y);
-        ctx.fillStyle = "black";
-        ctx.fillRect(xt, yt -= 20, 20, 20);
-        ctx.fillStyle = "white";
-        ctx.font = "18px Calibri";
-        ctx.fillText("4", xt, yt += 20);
+        drawTurn(c, 4);
     }, cas += 1000);
 
     setTimeout(function() {
         ctx.drawImage(obrazok,0,0);
         ctx.font = "50px Calibri";
         ctx.fillText("1", x, y);
-        ctx.fillStyle = "black";
-        ctx.fillRect(xt, yt -= 20, 20, 20);
-        ctx.fillStyle = "white";
-        ctx.font = "18px Calibri";
-        ctx.fillText("4", xt, yt += 20);
+        drawTurn(c, 4);
         obrazok.src = c.toDataURL("image/png");
     }, cas += 1000);
 
@@ -842,11 +814,7 @@ function showRestart(c, replay) {
             ctx.stroke();
             u -= 20
             if (counter == 2) {
-                ctx.fillStyle = "black";
-                ctx.fillRect(xt, yt -= 20, 20, 20);
-                ctx.fillStyle = "white";
-                ctx.font = "18px Calibri";
-                ctx.fillText("5", xt, yt += 20);
+                drawTurn(c, 5);
             }
         }, cas += 1000);
     }
@@ -932,22 +900,14 @@ function showRestart(c, replay) {
     // 6. tah hraca 1 - 1. akcia
     setTimeout(function() {
         ctx.fillText("1", x += dimension, y);
-        ctx.fillStyle = "black";
-        ctx.fillRect(xt, yt -= 20, 20, 20);
-        ctx.fillStyle = "white";
-        ctx.font = "18px Calibri";
-        ctx.fillText("6", xt, yt += 20);
+        drawTurn(c, 6);
     }, cas += 1000);
 
     setTimeout(function() {
         ctx.drawImage(obrazok,0,0);
         ctx.font = "50px Calibri";
         ctx.fillText("1", x, y);
-        ctx.fillStyle = "black";
-        ctx.fillRect(xt, yt -= 20, 20, 20);
-        ctx.fillStyle = "white";
-        ctx.font = "18px Calibri";
-        ctx.fillText("6", xt, yt += 20);
+        drawTurn(c, 6);
     }, cas += 1000);
 
     setTimeout(() => showRestart(c, Elements1), cas += 2000);
@@ -1030,15 +990,12 @@ function showRestart(c, replay) {
             // Legenda
             let xl = 5 * dimension + 80; // xova suradnica pre legendu
             let yl = 20; //yova suradnica pre legendu
-            let xt = xl + 70; // xova suradnica pre tahy
-            let yt = yl + 360; // yova suradnica pre tahy
         
             ctx.fillRect(5 * dimension, 0, 220, 5 * dimension);
             ctx.font = " bold 18px Calibri";
             ctx.fillStyle = "white";
             ctx.fillText("Legend", xl,yl);
-            ctx.font = "18px Calibri";
-            ctx.fillText("Turn:", xt, yt);
+            drawTurn(c, 1);
 
             xl = 5 * dimension + 13;
             yl = 45;
@@ -1133,8 +1090,6 @@ function showRestart(c, replay) {
             setTimeout(function() {
                 ctx.fillStyle = "white";
                 ctx.fillText("1", x += dimension, y += 2 * dimension);
-                ctx.font = "18px Calibri";
-                ctx.fillText("1", xt += 45, yt);
             }, cas += 1000);
 
             setTimeout(function() {
@@ -1154,11 +1109,7 @@ function showRestart(c, replay) {
                     ctx.lineTo(w, u += 20);
                     ctx.stroke();
                     if (counter == 2) {
-                        ctx.fillStyle = "black";
-                        ctx.fillRect(xt, yt -= 20, 20, 20);
-                        ctx.fillStyle = "white";
-                        ctx.font = "18px Calibri";
-                        ctx.fillText("2", xt, yt += 20);
+                        drawTurn(c, 2);
                     }
                 }, cas += 1000);
             }
@@ -1227,11 +1178,7 @@ function showRestart(c, replay) {
             // 3. tah hraca 1 - 1. akcia
             setTimeout(function() {
                 ctx.fillText("1", x, y -= dimension);
-                ctx.fillStyle = "black";
-                ctx.fillRect(xt, yt -= 20, 20, 20);
-                ctx.fillStyle = "white";
-                ctx.font = "18px Calibri";
-                ctx.fillText("3", xt, yt += 20);
+                drawTurn(c, 3);
             }, cas += 1000);
 
             // odstranenie zvýraznených políčok
@@ -1239,11 +1186,7 @@ function showRestart(c, replay) {
                 ctx.drawImage(obrazok2,0,0);
                 ctx.font = "50px Calibri";
                 ctx.fillText("1", x, y);
-                ctx.fillStyle = "black";
-                ctx.fillRect(xt, yt -= 20, 20, 20);
-                ctx.fillStyle = "white";
-                ctx.font = "18px Calibri";
-                ctx.fillText("3", xt, yt += 20);
+                drawTurn(c, 3);
             }, cas += 1000);
 
             // 3. a 4. tah hraca 1 - uloženie akcii do warehouse
@@ -1261,11 +1204,7 @@ function showRestart(c, replay) {
                     ctx.lineTo(w, u += 20);
                     ctx.stroke();
                     if (counter == 2) {
-                        ctx.fillStyle = "black";
-                        ctx.fillRect(xt, yt -= 20, 20, 20);
-                        ctx.fillStyle = "white";
-                        ctx.font = "18px Calibri";
-                        ctx.fillText("4", xt, yt += 20);
+                        drawTurn(c, 4);
                     }
                 }, cas += 1000);
             }
@@ -1355,11 +1294,7 @@ function showRestart(c, replay) {
             // 5. tah hraca 1 - 1. akcia
             setTimeout(function() {
                 ctx.fillText("1", x += dimension, y);
-                ctx.fillStyle = "black";
-                ctx.fillRect(xt, yt -= 20, 20, 20);
-                ctx.fillStyle = "white";
-                ctx.font = "18px Calibri";
-                ctx.fillText("5", xt, yt += 20);
+                drawTurn(c, 5);
             }, cas += 1000);
 
             // odstranenie zvýraznených políčok
@@ -1368,11 +1303,7 @@ function showRestart(c, replay) {
                 ctx.font = "50px Calibri";
                 ctx.fillText("1", x, y);
                 ctx.fillText("1", x -= dimension, y);
-                ctx.fillStyle = "black";
-                ctx.fillRect(xt, yt -= 20, 20, 20);
-                ctx.fillStyle = "white";
-                ctx.font = "18px Calibri";
-                ctx.fillText("5", xt, yt += 20);
+                drawTurn(c, 5);
             }, cas += 1000);
 
 
@@ -1572,15 +1503,12 @@ function showRestart(c, replay) {
             // Legenda
             let xl = 5 * dimension + 80; // xova suradnica pre legendu
             let yl = 20; //yova suradnica pre legendu
-            let xt = xl + 70; // xova suradnica pre tahy
-            let yt = yl + 360; // yova suradnica pre tahy
         
             ctx.fillRect(5 * dimension, 0, 220, 5 * dimension);
             ctx.font = " bold 18px Calibri";
             ctx.fillStyle = "white";
             ctx.fillText("Legend", xl,yl);
-            ctx.font = "18px Calibri";
-            ctx.fillText("Turn:", xt, yt);
+            drawTurn(c, 1);
 
             xl = 5 * dimension + 13;
             yl = 45;
@@ -1729,8 +1657,6 @@ function showRestart(c, replay) {
                 ctx.fillStyle = "white";
                 ctx.font = "50px Calibri";
                 ctx.fillText("1", x += 2 * dimension, y += 2 * dimension);
-                ctx.font = "18px Calibri";
-                ctx.fillText("1", xt += 45, yt);
             }, cas += 1000);
 
             // 1. tah hraca 1 - 2. akcia
@@ -1780,8 +1706,6 @@ function showRestart(c, replay) {
                 ctx.fillStyle = "white";
                 ctx.font = "50px Calibri";
                 ctx.fillText("1", x += 2 * dimension, y += dimension);
-                ctx.font = "18px Calibri";
-                ctx.fillText("1", xt, yt);
             }, cas += 1000);
 
             // 1. tah hraca 1 - 2. akcia
@@ -1836,8 +1760,6 @@ function showRestart(c, replay) {
                 ctx.fillStyle = "white";
                 ctx.font = "50px Calibri";
                 ctx.fillText("1", x += 2 * dimension, y += dimension);
-                ctx.font = "18px Calibri";
-                ctx.fillText("1", xt, yt);
             }, cas += 1000);
 
             // 1. tah hraca 1 - 2. akcia
@@ -1913,8 +1835,6 @@ function showRestart(c, replay) {
                 ctx.fillStyle = "white";
                 ctx.font = "50px Calibri";
                 ctx.fillText("1", x += 2 * dimension, y += dimension);
-                ctx.font = "18px Calibri";
-                ctx.fillText("1", xt, yt);
             }, cas += 1000);
 
             // 1. tah hraca 1 - 2. akcia
