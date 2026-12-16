@@ -16,7 +16,33 @@ function whenVisible(id, start, width, height) {
     observer.observe(canvas);
 }
 
-  
+// Darkens a finished animation and draws a restart arrow; clicking replays it
+function showRestart(c, replay) {
+    const ctx = c.getContext("2d");
+    const x = c.width / 2;
+    const y = c.height / 2;
+    const r = 8;
+    ctx.globalAlpha = 0.2;
+    ctx.fillStyle = "black";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.globalAlpha = 1.0;
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = "black";
+    ctx.beginPath();
+    ctx.arc(x, y, 4 * r, 0, 1.5 * Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "black";
+    ctx.beginPath();
+    ctx.moveTo(x, y - 2 * r);
+    ctx.lineTo(x, y - 6 * r);
+    ctx.lineTo(x + 4 * r, y - 4 * r);
+    ctx.fill();
+    c.onclick = () => {
+        c.onclick = null;
+        replay();
+    };
+}
+
      function Expansion1() {
          let c = document.getElementById("Expansion1"); // First of all, you must find the <canvas> element. This is done by using the HTML DOM method getElementById().
          let ctx = c.getContext("2d"); //Secondly, you need a drawing object for the canvas. The getContext() is a built-in HTML object, with properties and methods for drawing.
@@ -46,19 +72,6 @@ function whenVisible(id, start, width, height) {
              ctx.fill();
              }
         
-        function arrow(x = 0, y = 0) {
-            ctx.lineWidth = "10";
-            ctx.beginPath();
-            ctx.strokeStyle = "black";
-            ctx.arc(x * dimension, y * dimension + dimension / 2, 4 * r, 0, 1.5 * Math.PI);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.fillStyle = "black";
-            ctx.moveTo(x * dimension, y * dimension + dimension / 2 - 2 * r);
-            ctx.lineTo(x * dimension, y * dimension + dimension / 2 - 6 * r);
-            ctx.lineTo(x * dimension + 4 * r, y * dimension + dimension / 2 - 4 * r);
-            ctx.fill();
-            }     
          
          function setup() {
              // Legenda
@@ -114,7 +127,6 @@ function whenVisible(id, start, width, height) {
             }   
          
           function Expansion() {
-             c.onclick = "";
              let cas = 0;
              setup();
   
@@ -204,15 +216,7 @@ function whenVisible(id, start, width, height) {
                  ctx.fillText("1", x += 2 * dimension, y += 2 * dimension)
              }, cas += 500);
              
-             //stmavnutie animacie
-             setTimeout(function(){
-                ctx.globalAlpha = 0.2;
-                ctx.fillStyle = "black";
-                ctx.fillRect(0,0, 8 * dimension, 5 * dimension);
-                ctx.globalAlpha = 1.0;
-                arrow(4, 2);
-                c.onclick = function(){Expansion()};
-             }, cas += 2000);
+             setTimeout(() => showRestart(c, Expansion), cas += 2000);
              
          }       
          setup();
@@ -255,19 +259,6 @@ function whenVisible(id, start, width, height) {
         ctx.fill();
      }
 
-     function arrow(x = 0, y = 0) {
-        ctx.lineWidth = "10";
-        ctx.beginPath();
-        ctx.strokeStyle = "black";
-        ctx.arc(x * dimension, y * dimension + dimension / 2, 4 * r, 0, 1.5 * Math.PI);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.fillStyle = "black";
-        ctx.moveTo(x * dimension, y * dimension + dimension / 2 - 2 * r);
-        ctx.lineTo(x * dimension, y * dimension + dimension / 2 - 6 * r);
-        ctx.lineTo(x * dimension + 4 * r, y * dimension + dimension / 2 - 4 * r);
-        ctx.fill();
-        }     
      
      function setup() {
          // Legenda
@@ -349,8 +340,9 @@ function whenVisible(id, start, width, height) {
      }
 
      function Conquering() {
-         c.onclick = "";
          let cas = 0;
+         xt = xl + dimension;
+         yt = yl + 9/2 * dimension;
          setup();
 
          // 1. tah hraca 1 - 1. akcia
@@ -535,19 +527,7 @@ function whenVisible(id, start, width, height) {
                  ctx.fillText("3", xt, yt += 1/4 * dimension);
                  }, cas += 1000);
 
-             //stmavnutie animacie
-             setTimeout(function(){
-                ctx.globalAlpha = 0.2;
-                ctx.fillStyle = "black";
-                ctx.fillRect(0,0, 8 * dimension, 5 * dimension);
-                ctx.globalAlpha = 1.0;
-                arrow(4,2);
-             }, cas += 2000);
-
-             //pridanie kolečka - možnosť pre používateĺa znovu spustiť animáciu
-             setTimeout(function(){
-                c.onclick = function(){Conquering()};
-             }, cas += 1000);        
+             setTimeout(() => showRestart(c, Conquering), cas += 2000);
          }
  
      setup();
@@ -977,7 +957,7 @@ function whenVisible(id, start, width, height) {
         ctx.fillText("6", xt, yt += 20);
     }, cas += 1000);
 
-    setTimeout(Elements1, cas += 3000);
+    setTimeout(() => showRestart(c, Elements1), cas += 2000);
 }
     whenVisible("Elements1", Elements1, 620, 400);
         function Elements2() {
@@ -1466,7 +1446,7 @@ function whenVisible(id, start, width, height) {
                 } 
             }, cas += 1000); 
            
-            setTimeout(Elements2, cas += 3000);
+            setTimeout(() => showRestart(c, Elements2), cas += 2000);
         }
         whenVisible("Elements2", Elements2, 620, 400);
         function Soldiers1() {
@@ -2019,6 +1999,6 @@ function whenVisible(id, start, width, height) {
                 }
             }
 
-            setTimeout(Soldiers1, cas += 3000);
+            setTimeout(() => showRestart(c, Soldiers1), cas += 2000);
         }
         whenVisible("Soldiers1", Soldiers1, 620, 400);
