@@ -1,4 +1,4 @@
-// Starts an animation once its canvas is 80 % on screen
+// Starts an animation once its canvas is 50 % on screen
 function whenVisible(id, start, width, height) {
     const canvas = document.getElementById(id);
     if (!canvas) return;
@@ -9,10 +9,10 @@ function whenVisible(id, start, width, height) {
         canvas.style.height = height + "px";
     }
     const observer = new IntersectionObserver(([entry]) => {
-        if (entry.intersectionRatio < 0.8) return;
+        if (entry.intersectionRatio < 0.5) return;
         observer.disconnect();
         start();
-    }, { threshold: 0.8 });
+    }, { threshold: 0.5 });
     observer.observe(canvas);
 }
 
